@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>The Reading Nook | New Reads Have Arrived</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="color-scheme" content="light dark">
+		<meta name="supported-color-schemes" content="light dark">
+		<style type="text/css">
+      /* CLIENT-SPECIFIC STYLES */
+			body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+			table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+			img { -ms-interpolation-mode: bicubic; }
+			
+			/* RESET STYLES */
+			img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+			table { border-collapse: collapse !important; }
+			body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+			
+			/* iOS BLUE LINKS */
+			a[x-apple-data-detectors] {
+			    color: inherit !important;
+			    text-decoration: none !important;
+			    font-size: inherit !important;
+			    font-family: inherit !important;
+			    font-weight: inherit !important;
+			    line-height: inherit !important;
+			}
+			
+			/* GMAIL BLUE LINKS */
+			u + #body a {
+			    color: inherit;
+			    text-decoration: none;
+			    font-size: inherit;
+			    font-family: inherit;
+			    font-weight: inherit;
+			    line-height: inherit;
+			}
+			
+			/* SAMSUNG MAIL BLUE LINKS */
+			#MessageViewBody a {
+			    color: inherit;
+			    text-decoration: none;
+			    font-size: inherit;
+			    font-family: inherit;
+			    font-weight: inherit;
+			    line-height: inherit;
+			}
+
+			/* Universal styles for links and stuff */
+			
+
+			/* PROJECT 1: Multi-column layout */
+
+			.two-column {
+				width: 50%;
+				vertical-align: middle;
+			}
+
+			.three-column {
+				width: 33.33%;
+				vertical-align: top;
+			}
+
+			.book-card {
+				background-color: #fde8ee;
+				border-radius: 15px;
+				padding: 15px;
+				text-align: center;
+				min-height: 315px;
+			}
+
+			.section-heading {
+				color: #802b86;
+				font-size: 26px;
+			}
+
+			.book-description {
+				color: #446b49;
+				font-size: 15px;
+				line-height: 1.6;
+			}
+
+			/* PROJECT 1: Interactive buttons and links */
+
+			.cta-button {
+				background-color: #802b86;
+				color: #ffffff;
+				padding: 14px 24px;
+				text-decoration: none;
+				display: inline-block;
+				border-radius: 25px;
+				font-size: 16px;
+				transition: background-color 0.3s ease;
+			}
+
+			.cta-button:hover {
+				background-color: #446b49 !important;
+			}
+
+			.cta-button:active {
+				background-color: #49344f !important;
+			}
+
+			.interactive-link:hover {
+				color: #446b49 !important;
+				text-decoration: underline !important;
+			}
+
+			/* EXTRA: Accessible keyboard focus */
+
+			.cta-button:focus,
+			.interactive-link:focus {
+				outline: 3px solid #446b49;
+				outline-offset: 4px;
+			}
+
+			/* PROJECT 1: Keyframe animation */
+
+			@keyframes floatingStars {
+				0%, 100% {
+					transform: translateY(0);
+				}
+
+				50% {
+					transform: translateY(-8px);
+				}
+			}
+
+			.animated-stars {
+				display: inline-block;
+				animation: floatingStars 2s ease-in-out 3;
+			}
+
+			/* EXTRA: Reduced-motion accessibility */
+
+			@media (prefers-reduced-motion: reduce) {
+				.animated-stars {
+					animation: none !important;
+				}
+
+				.cta-button {
+					transition: none !important;
+				}
+			}
+
+			/* PROJECT 1: Radio-button interactivity */
+
+			.reading-mood {
+				background-color: #fde8ee;
+				padding: 20px;
+				border-radius: 20px;
+				margin-bottom: 30px;
+				text-align: center;
+			}
+
+			.mood-option {
+				display: inline-block;
+				margin: 5px;
+			}
+
+			.mood-label {
+				display: inline-block;
+				background-color: #e8d9ef;
+				color: #802b86;
+				padding: 12px 16px;
+				margin: 5px;
+				border-radius: 20px;
+				font-weight: bold;
+				cursor: pointer;
+				transition: background-color 0.3s ease;
+			}
+
+			.mood-label:hover {
+				background-color: #d8b6d8;
+			}
+
+			/* Keep all recommendations visible as a fallback.
+			Hide unselected recommendations when supported. */
+
+			#mood-cozy:checked ~ .mood-results .mood-panel,
+			#mood-adventure:checked ~ .mood-results .mood-panel,
+			#mood-romance:checked ~ .mood-results .mood-panel {
+				display: none;
+			}
+
+			/* Display the selected recommendation */
+
+			#mood-cozy:checked ~ .mood-results .cozy-panel,
+			#mood-adventure:checked ~ .mood-results .adventure-panel,
+			#mood-romance:checked ~ .mood-results .romance-panel {
+				display: block;
+			}
+
+			/* Highlight the selected label */
+
+			#mood-cozy:checked ~ label[for="mood-cozy"],
+			#mood-adventure:checked ~ label[for="mood-adventure"],
+			#mood-romance:checked ~ label[for="mood-romance"] {
+				background-color: #802b86;
+				color: #ffffff;
+			}
+
+			/* Recommendation panel */
+
+			.mood-panel {
+				background-color: #fffaf5;
+				border: 2px solid #d8b6d8;
+				border-radius: 15px;
+				padding: 20px;
+				margin-top: 20px;
+			}
+
+			/* EXTRA: Keyboard accessibility */
+
+			.mood-option:focus-visible {
+				outline: 3px solid #446b49;
+				outline-offset: 3px;
+			}
+
+			
+			/* EXTRA: Dark-mode support */
+
+			@media (prefers-color-scheme: dark) {
+
+				body {
+					background-color: #241d2b !important;
+				}
+
+				.email-container {
+					background-color: #302638 !important;
+					border-color: #b89acb !important;
+				}
+
+				.email-content h1,
+				.email-content h2,
+				.email-content h3 {
+					color: #f3c9ef !important;
+				}
+
+				.email-content p {
+					color: #eee4f2 !important;
+				}
+
+				.book-card,
+				.reading-mood,
+				.mood-panel {
+					background-color: #49344f !important;
+				}
+
+				.cta-button {
+					background-color: #cdb4db !important;
+					color: #302638 !important;
+				}
+
+				.interactive-link {
+					color: #f3c9ef !important;
+				}
+
+				.mood-label {
+					background-color: #5d4867;
+					color: #ffffff;
+				}
+
+				.mood-option:focus-visible,
+				.cta-button:focus,
+				.interactive-link:focus {
+					outline-color: #f3c9ef;
+				}
+
+				/* EXTRA: Promotional banner contrast */
+
+				.promo-banner {
+					background-color: #49344f !important;
+					background-image: linear-gradient(
+						rgba(48, 38, 56, 0.90),
+						rgba(48, 38, 56, 0.90)
+					), url('email_campaign.jpeg') !important;
+				}
+
+				.promo-banner p {
+					color: #f3c9ef !important;
+				}
+
+				/* EXTRA: Featured book contrast */
+
+				.featured-book {
+					background-color: #49344f !important;
+				}
+
+				.featured-book h2 {
+					color: #f3c9ef !important;
+				}
+
+				.featured-book p {
+					color: #eee4f2 !important;
+				}
+
+			}
+
+
+			/* Responsive styles */
+
+			@media screen and (max-width: 600px) {
+				.email-container {
+					width: 100% !important;
+					max-width: 100% !important;
+				}
+
+				.email-content {
+					padding: 15px !important;
+				}
+
+				.hero-image {
+					width: 100% !important;
+					max-width: 400px !important;
+					height: auto !important;
+				}
+
+				.mobile-heading {
+					font-size: 26px !important;
+				}
+
+				/* Mobile reading mood selector */
+
+				.mood-label {
+					width: 85%;
+					box-sizing: border-box;
+					margin: 6px 0;
+					padding: 12px 8px;
+				}
+
+				.mood-option {
+					vertical-align: middle;
+				}
+
+				.reading-mood {
+					padding: 15px !important;
+				}
+
+				/* PROJECT 1: Stack columns on mobile */
+
+				.two-column,
+				.three-column {
+					display: block !important;
+					width: 100% !important;
+					max-width: 100% !important;
+					box-sizing: border-box !important;
+				}
+
+				.book-card {
+					margin-bottom: 15px !important;
+					min-height: 0 !important;
+				}
+
+				.section-heading {
+					font-size: 22px !important;
+				}
+
+				.book-description {
+					font-size: 14px !important;
+				}
+
+				.cta-button {
+					font-size: 15px !important;
+				}
+			}
+	
+		</style>
+	</head>
+
+	<body id="body" style="margin: 0 !important; padding: 20px !important; background-color: #f8d7dd;">
+
+		<table role="presentation"
+			   class="email-container"
+			   width="600"
+			   align="center"
+			   cellpadding="0"
+			   cellspacing="0"
+			   border="0"
+			   style="width: 100%;
+			   		  max-width: 600px;
+					  margin: 20px auto;
+					  background-color: #fffaf5;
+					  border: 8px solid #d8b6d8;
+					  border-radius: 40px;">
+
+				<tr>
+					<td class="email-content"
+						role="main"
+						align="center"
+						style="padding: 30px; text-align: center;">
+
+			<!-- Logo image -->
+
+			<p class="animated-stars"
+			   style="color: #c76b98; font-size: 20px; margin-bottom: 5px;">
+				♥ ✦ ♥
+			</p>
+
+			<h2 style="color: #802b86;
+					   font-size: 26px;
+					   margin-bottom: 5px;">
+				✨  The Reading Nook ✨
+			</h2>
+
+			<p style="color: #446b49;
+					  font-size: 14px;
+					  letter-spacing: 2px;
+					  margin-top: 0;">
+				READ. DISCOVER. IMAGINE.
+			</p>
+
+			<!-- Headline -->
+
+			<h1 class="mobile-heading"
+				style="color: #802b86;
+					   font-size: 34px;
+					   margin-bottom: 10px;">
+				New Reads Have Arrived!
+			</h1>
+
+			<h2 style="color: #446b49;
+					   font-size: 22px;
+					   font-weight: normal;
+					   margin-top: 0;">
+				Find Your Next Favorite Book
+			</h2>
+
+			<!-- Hero Image -->
+
+			<img src="email_campaign.jpeg"
+			class="hero-image"
+			alt="Whimsical ghost reading a book"
+			width="400"
+			style="width: 100%;
+					height: auto;
+					max-width: 400px;
+					object-fit: contain;
+					border-radius: 50%;
+					box-sizing: border-box;
+					border: 8px solid #f3b6c6;">
+
+			<p style="color: #c76b98; font-size: 20px; margin-top: 15px;">
+				✦ ♥ ✦
+			</p>
+
+			<!-- Body copy -->
+
+			<div style="padding: 20px;">
+
+				<p style="color: #333333;
+						  font-size: 16px;
+						  line-height: 1.6;">
+					Welcome to The Reading Nook, your place to discover new stories,
+					timeless classics, and your next favorite read.
+				</p>
+
+				<p style="color: #333333;
+						  font-size: 16px;
+						  line-height: 1.6;">
+					This week, explore our newest arrivals and discover books perfect
+					for relaxing, learning, or escaping into a new adventure.
+				</p>
+
+				<div class="promo-banner"
+					style="background-color: #fde8ee;
+							background-image: linear-gradient(rgba(255, 250, 245, 0.90), rgba(255, 250, 245, 0.90)), url('email_campaign.jpeg');
+							background-size: cover;
+							background-position: center;
+							background-repeat: no-repeat;
+							padding: 35px 20px;
+							margin-top: 20px;
+							border-radius: 20px;">
+
+					<p style="color: #802b86;
+							  font-size: 18px;
+							  font-weight: bold;
+							  margin: 0;">
+						Enjoy 15% off your next book this week!
+					</p>
+
+				</div>
+
+			</div>
+
+			<!-- PROJECT 1: Two-column component -->
+
+			<h2 class="section-heading">
+				✦ Book of the Month ✦
+			</h2>
+
+			<table role="presentation"
+				width="100%"
+				cellpadding="0"
+				cellspacing="0"
+				border="0"
+				style="margin-bottom: 30px;">
+
+				<tr>
+
+					<!-- Left column -->
+
+					<td class="two-column"
+						width="50%"
+						style="padding: 10px; vertical-align: middle;">
+
+						<div class="featured-book" 
+							style="background-color: #d8b6d8;
+									border-radius: 20px;
+									padding: 30px 15px;
+									text-align: center;">
+
+							<p style="font-size: 50px; margin: 0;">
+								🎪
+							</p>
+
+							<h2 style="color: #49344f;">
+								The Night Circus
+							</h2>
+
+							<p style="color: #49344f; font-size: 14px;">
+								Erin Morgenstern
+							</p>
+
+						</div>
+
+					</td>
+
+					<!-- Right column -->
+
+					<td class="two-column"
+						width="50%"
+						style="padding: 10px; vertical-align: middle;">
+
+						<h3 style="color: #802b86; font-size: 22px;">
+							A Little Reading Magic
+						</h3>
+
+						<p class="book-description"
+						style="color: #446b49; font-size: 15px;
+								line-height: 1.6;">
+
+							Enter a mysterious circus filled with
+							enchantment, imagination, and unexpected love.
+							A perfect escape for readers who believe
+							in a little magic.
+
+						</p>
+
+						<a href="https://www.erinmorgenstern.com/"
+						class="cta-button"
+						style="background-color: #802b86;
+								color: #ffffff;
+								padding: 12px 20px;
+								display: inline-block;
+								text-decoration: none;
+								border-radius: 25px;">
+
+							Explore Book
+
+						</a>
+
+					</td>
+
+				</tr>
+
+			</table>
+
+			<!-- PROJECT 1: Three-column component -->
+
+			<h2 class="section-heading">
+				♡ Discover Our Staff Picks ♡
+			</h2>
+
+			<p style="color: #446b49;
+					font-size: 16px;
+					line-height: 1.6;">
+
+				Three different stories. Three new worlds to explore.
+
+			</p>
+
+			<table role="presentation"
+				width="100%"
+				cellpadding="0"
+				cellspacing="0"
+				border="0"
+				style="margin-bottom: 30px;">
+
+				<tr>
+
+					<!-- Column 1 -->
+
+					<td class="three-column"
+						width="33.33%"
+						style="padding: 5px; vertical-align: top;">
+
+						<div class="book-card"
+							style="background-color: #fde8ee;
+									border-radius: 15px;
+									padding: 15px;">
+
+							<p style="font-size: 40px; margin: 10px 0;">
+								🌷
+							</p>
+
+							<h3 style="color: #802b86; font-size: 18px;">
+								Pride and Prejudice
+							</h3>
+
+							<p class="book-description">
+								Jane Austen
+							</p>
+
+							<p class="book-description">
+								A timeless story of love,
+								society, and first impressions.
+							</p>
+
+							<a href="https://www.gutenberg.org/ebooks/1342"
+							class="interactive-link"
+							style="color: #802b86; font-weight: bold;">
+
+								Read More
+
+							</a>
+
+						</div>
+
+					</td>
+
+					<!-- Column 2 -->
+
+					<td class="three-column"
+						width="33.33%"
+						style="padding: 5px; vertical-align: top;">
+
+						<div class="book-card"
+							style="background-color: #e8d9ef;
+									border-radius: 15px;
+									padding: 15px;">
+
+							<p style="font-size: 40px; margin: 10px 0;">
+								🪴
+							</p>
+
+							<h3 style="color: #802b86; font-size: 18px;">
+								The Secret Garden
+							</h3>
+
+							<p class="book-description">
+								Frances Hodgson Burnett
+							</p>
+
+							<p class="book-description">
+								Discover friendship, hope,
+								and the magic of nature.
+							</p>
+
+							<a href="https://www.gutenberg.org/ebooks/17396"
+							class="interactive-link"
+							style="color: #802b86; font-weight: bold;">
+
+								Read More
+
+							</a>
+
+						</div>
+
+					</td>
+
+					<!-- Column 3 -->
+
+					<td class="three-column"
+						width="33.33%"
+						style="padding: 5px; vertical-align: top;">
+
+						<div class="book-card"
+							style="background-color: #e4eddf;
+									border-radius: 15px;
+									padding: 15px;">
+
+							<p style="font-size: 40px; margin: 10px 0;">
+								🌙
+							</p>
+
+							<h3 style="color: #802b86; font-size: 18px;">
+								The Midnight Library
+							</h3>
+
+							<p class="book-description">
+								Matt Haig
+							</p>
+
+							<p class="book-description">
+								Explore the possibilities
+								of a life lived differently.
+							</p>
+
+							<a href="https://www.matthaig.com/"
+							class="interactive-link"
+							style="color: #802b86; font-weight: bold;">
+
+								Read More
+
+							</a>
+
+						</div>
+
+					</td>
+
+				</tr>
+
+			</table>
+
+			<!-- PROJECT 1: Interactive reading mood selector -->
+
+			<h2 class="section-heading">
+				♡ Find Your Reading Mood ♡
+			</h2>
+
+			<p style="color: #446b49; font-size: 16px;">
+				What kind of story are you in the mood for today?
+			</p>
+
+			<div class="reading-mood"
+				style="background-color: #fde8ee;
+						padding: 20px;
+						border-radius: 20px;
+						margin-bottom: 30px;">
+
+				<!-- Radio buttons and labels -->
+
+				<input type="radio"
+					name="reading-mood"
+					id="mood-cozy"
+					class="mood-option"
+					checked>
+
+				<label for="mood-cozy" class="mood-label">
+					☕ Cozy
+				</label>
+
+				<input type="radio"
+					name="reading-mood"
+					id="mood-adventure"
+					class="mood-option">
+
+				<label for="mood-adventure" class="mood-label">
+					🎪 Adventure
+				</label>
+
+				<input type="radio"
+					name="reading-mood"
+					id="mood-romance"
+					class="mood-option">
+
+				<label for="mood-romance" class="mood-label">
+					💗 Romance
+				</label>
+
+				<!-- Interactive recommendations -->
+
+				<div class="mood-results">
+
+					<!-- Cozy recommendation -->
+
+					<div class="mood-panel cozy-panel">
+
+						<p style="font-size: 40px; margin: 0;">
+							☕
+						</p>
+
+						<p style="color: #446b49;">
+							Your recommended read
+						</p>
+
+						<h3 style="color: #802b86;">
+							The Secret Garden
+						</h3>
+
+						<p class="book-description">
+							Slow down, relax, and discover
+							the magic in everyday moments.
+						</p>
+
+						<a href="https://www.gutenberg.org/ebooks/17396"
+						class="interactive-link"
+						style="color: #802b86; font-weight: bold;">
+							Discover The Secret Garden
+						</a>
+
+					</div>
+
+					<!-- Adventure recommendation -->
+
+					<div class="mood-panel adventure-panel">
+
+						<p style="font-size: 40px; margin: 0;">
+							🎪
+						</p>
+
+						<p style="color: #446b49;">
+							Your recommended read
+						</p>
+
+						<h3 style="color: #802b86;">
+							The Night Circus
+						</h3>
+
+						<p class="book-description">
+							Escape into a mysterious world
+							filled with wonder and imagination.
+						</p>
+
+						<a href="https://www.erinmorgenstern.com/"
+						class="interactive-link"
+						style="color: #802b86; font-weight: bold;">
+							Discover The Night Circus
+						</a>
+
+					</div>
+
+					<!-- Romance recommendation -->
+
+					<div class="mood-panel romance-panel">
+
+						<p style="font-size: 40px; margin: 0;">
+							💗
+						</p>
+
+						<p style="color: #446b49;">
+							Your recommended read
+						</p>
+
+						<h3 style="color: #802b86;">
+							Pride and Prejudice
+						</h3>
+
+						<p class="book-description">
+							Enjoy a timeless story of love,
+							wit, and unexpected connections.
+						</p>
+
+						<a href="https://www.gutenberg.org/ebooks/1342"
+						class="interactive-link"
+						style="color: #802b86; font-weight: bold;">
+							Discover Pride and Prejudice
+						</a>
+
+					</div>
+
+				</div>
+
+			</div>
+
+			<!-- Button -->
+
+			<a href="https://www.lastbookstorela.com"
+			   class="cta-button"
+			   style="background-color: #802b86;
+					  color: white;
+					  padding: 14px 24px;
+					  text-decoration: none;
+					  display: inline-block;
+					  border-radius: 25px;
+					  font-size: 16px;">
+				Browse New Books
+			</a>
+
+			<div style="margin-top: 30px;">
+
+				<p style="color: #446b49;
+						  font-size: 15px;">
+					♡ New Arrivals &nbsp;&nbsp; ♡ Staff Picks &nbsp;&nbsp; ♡ Books & More
+				</p>
+
+			</div>
+
+			<!-- Footer information: Always include an unsubscribe link! -->
+
+			<div style="margin-top: 30px;
+						padding: 20px;
+						text-align: center;
+						border-top: 2px dashed #d8b6d8;">
+
+				<p style="color: #802b86;
+						  font-size: 16px;
+						  margin-bottom: 10px;">
+					Thank you for being part of our story!
+				</p>
+
+				<p style="color: #777777;
+						  font-size: 12px;">
+					&copy; 2026 The Reading Nook. All rights reserved.
+				</p>
+
+				<a href="#"
+				   style="color: #802b86;
+						  font-size: 12px;">
+					Unsubscribe
+				</a>
+
+			</div>
+
+		</td>
+	</tr>
+	</table>
+
+	</body>
+</html>
