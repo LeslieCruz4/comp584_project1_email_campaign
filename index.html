@@ -51,7 +51,7 @@
 			/* Universal styles for links and stuff */
 			
 
-			/* PROJECT 1: Multi-column layout */
+			/* Multi-column layout */
 
 			.two-column {
 				width: 50%;
@@ -68,7 +68,7 @@
 				border-radius: 15px;
 				padding: 15px;
 				text-align: center;
-				min-height: 315px;
+				min-height: 520px;
 			}
 
 			.section-heading {
@@ -82,7 +82,7 @@
 				line-height: 1.6;
 			}
 
-			/* PROJECT 1: Interactive buttons and links */
+			/* Interactive buttons and links */
 
 			.cta-button {
 				background-color: #802b86;
@@ -116,7 +116,7 @@
 				outline-offset: 4px;
 			}
 
-			/* PROJECT 1: Keyframe animation */
+			/* Keyframe animation */
 
 			@keyframes floatingStars {
 				0%, 100% {
@@ -145,7 +145,7 @@
 				}
 			}
 
-			/* PROJECT 1: Radio-button interactivity */
+			/* Radio-button interactivity */
 
 			.reading-mood {
 				background-color: #fde8ee;
@@ -218,8 +218,83 @@
 				outline: 3px solid #446b49;
 				outline-offset: 3px;
 			}
-
 			
+			/* Book cover images */
+			.featured-cover {
+				display: block;
+				width: 100%;
+				max-width: 180px;
+				height: auto;
+				margin: 0 auto 15px;
+				border-radius: 8px;
+			}
+
+			.book-cover {
+				display: block;
+				width: 100%;
+				max-width: 120px;
+				height: 180px;
+				object-fit: contain;
+				margin: 0 auto 15px;
+				border-radius: 5px;
+			}
+			/* Reading mood book covers */
+			.mood-cover {
+				display: block;
+				width: 100%;
+				max-width: 140px;
+				height: auto;
+				margin: 15px auto;
+				border-radius: 8px;
+			}
+			/* Book purchase and borrowing options */
+			.book-actions {
+				text-align: center;
+				margin-top: 15px;
+			}
+
+			.buy-button,
+			.borrow-button {
+				display: block;
+				padding: 10px 12px;
+				margin: 8px auto;
+				max-width: 160px;
+				border-radius: 25px;
+				font-size: 14px;
+				font-weight: bold;
+				text-decoration: none;
+				text-align: center;
+				transition: background-color 0.3s ease;
+			}
+
+			.buy-button {
+				background-color: #802b86;
+				color: #ffffff;
+				border: 2px solid #802b86;
+			}
+
+			.borrow-button {
+				background-color: transparent;
+				color: #446b49;
+				border: 2px solid #446b49;
+			}
+
+			.buy-button:hover {
+				background-color: #446b49 !important;
+				border-color: #446b49 !important;
+				color: #ffffff !important;
+			}
+
+			.borrow-button:hover {
+				background-color: #446b49 !important;
+				color: #ffffff !important;
+			}
+
+			.buy-button:focus,
+			.borrow-button:focus {
+				outline: 3px solid #446b49;
+				outline-offset: 4px;
+			}
 			/* EXTRA: Dark-mode support */
 
 			@media (prefers-color-scheme: dark) {
@@ -297,8 +372,22 @@
 					color: #eee4f2 !important;
 				}
 
-			}
+				buy-button {
+					background-color: #cdb4db !important;
+					color: #302638 !important;
+					border-color: #cdb4db !important;
+				}
 
+				.borrow-button {
+					color: #c5e1bd !important;
+					border-color: #c5e1bd !important;
+				}
+
+				.buy-button:focus,
+				.borrow-button:focus {
+					outline-color: #f3c9ef !important;
+				}
+			}
 
 			/* Responsive styles */
 
@@ -339,7 +428,7 @@
 					padding: 15px !important;
 				}
 
-				/* PROJECT 1: Stack columns on mobile */
+				/* Stack columns on mobile */
 
 				.two-column,
 				.three-column {
@@ -485,7 +574,7 @@
 
 			</div>
 
-			<!-- PROJECT 1: Two-column component -->
+			<!-- Two-column component -->
 
 			<h2 class="section-heading">
 				✦ Book of the Month ✦
@@ -512,9 +601,15 @@
 									padding: 30px 15px;
 									text-align: center;">
 
-							<p style="font-size: 50px; margin: 0;">
-								🎪
-							</p>
+							<img
+								src="images/the_night_circus.jpg"
+								alt="The Night Circus book cover by Erin Morgenstern"
+								width="180"
+								class="featured-cover"
+								style="display: block; width: 100%;
+									max-width: 180px; height: auto;
+									margin: 0 auto 15px;
+									border-radius: 8px;">
 
 							<h2 style="color: #49344f;">
 								The Night Circus
@@ -523,6 +618,24 @@
 							<p style="color: #49344f; font-size: 14px;">
 								Erin Morgenstern
 							</p>
+
+							<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/the-night-circus-erin-morgenstern/1100083576?ean=9780385534635"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy The Night Circus at Barnes and Noble">
+									Buy Book
+								</a>
+
+								<a href="https://lapl.overdrive.com/search?query=The%20Night%20Circus"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find The Night Circus at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 						</div>
 
@@ -568,18 +681,19 @@
 
 			</table>
 
-			<!-- PROJECT 1: Three-column component -->
+			<!-- Three-column component -->
 
 			<h2 class="section-heading">
 				♡ Discover Our Staff Picks ♡
 			</h2>
 
-			<p style="color: #446b49;
-					font-size: 16px;
-					line-height: 1.6;">
-
-				Three different stories. Three new worlds to explore.
-
+			<p style="color: #446b49; font-size: 15px;
+					  line-height: 1.6; text-align: center;
+					  margin-bottom: 20px;">
+				Every reader deserves their next great adventure.
+				Whether you prefer to build your personal collection
+				or borrow from your local library, your next favorite
+				story is waiting for you.
 			</p>
 
 			<table role="presentation"
@@ -602,9 +716,16 @@
 									border-radius: 15px;
 									padding: 15px;">
 
-							<p style="font-size: 40px; margin: 10px 0;">
-								🌷
-							</p>
+							<img
+								src="images/pride_and_prejudice.jpg"
+								alt="Pride and Prejudice book cover by Jane Austen"
+								width="120"
+								class="book-cover"
+								style="display: block; width: 100%;
+									max-width: 120px; height: 180px;
+									object-fit: contain;
+									margin: 0 auto 15px;
+									border-radius: 5px;">
 
 							<h3 style="color: #802b86; font-size: 18px;">
 								Pride and Prejudice
@@ -619,13 +740,23 @@
 								society, and first impressions.
 							</p>
 
-							<a href="https://www.gutenberg.org/ebooks/1342"
-							class="interactive-link"
-							style="color: #802b86; font-weight: bold;">
+							<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/pride-and-prejudice-jane-austen/1002057084"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy Pride and Prejudice at Barnes and Noble">
+									Buy Book
+								</a>
 
-								Read More
-
-							</a>
+								<a href="https://lapl.overdrive.com/search?query=Pride%20and%20Prejudice"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find Pride and Prejudice at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 						</div>
 
@@ -642,16 +773,23 @@
 									border-radius: 15px;
 									padding: 15px;">
 
-							<p style="font-size: 40px; margin: 10px 0;">
-								🪴
-							</p>
+							<img
+								src="images/the_secret_garden.jpg"
+								alt="The Secret Garden book cover by Frances Hodgson Burnett"
+								width="120"
+								class="book-cover"
+								style="display: block; width: 100%;
+									max-width: 120px; height: 180px;
+									object-fit: contain;
+									margin: 0 auto 15px;
+									border-radius: 5px;">
 
 							<h3 style="color: #802b86; font-size: 18px;">
 								The Secret Garden
 							</h3>
 
 							<p class="book-description">
-								Frances Hodgson Burnett
+								Frances H. Burnett
 							</p>
 
 							<p class="book-description">
@@ -659,13 +797,23 @@
 								and the magic of nature.
 							</p>
 
-							<a href="https://www.gutenberg.org/ebooks/17396"
-							class="interactive-link"
-							style="color: #802b86; font-weight: bold;">
+							<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/the-secret-garden-frances-hodgson-burnett/1100156315"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy The Secret Garden at Barnes and Noble">
+									Buy Book
+								</a>
 
-								Read More
-
-							</a>
+								<a href="https://lapl.overdrive.com/search?query=The%20Secret%20Garden"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find The Secret Garden at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 						</div>
 
@@ -682,9 +830,16 @@
 									border-radius: 15px;
 									padding: 15px;">
 
-							<p style="font-size: 40px; margin: 10px 0;">
-								🌙
-							</p>
+							<img
+								src="images/the_midnight_library.jpg"
+								alt="The Midnight Library book cover by Matt Haig"
+								width="120"
+								class="book-cover"
+								style="display: block; width: 100%;
+									max-width: 120px; height: 180px;
+									object-fit: contain;
+									margin: 0 auto 15px;
+									border-radius: 5px;">
 
 							<h3 style="color: #802b86; font-size: 18px;">
 								The Midnight Library
@@ -699,13 +854,23 @@
 								of a life lived differently.
 							</p>
 
-							<a href="https://www.matthaig.com/"
-							class="interactive-link"
-							style="color: #802b86; font-weight: bold;">
+							<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/the-midnight-library-matt-haig/1136586832?ean=9780525559498"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy The Midnight Library at Barnes and Noble">
+									Buy Book
+								</a>
 
-								Read More
-
-							</a>
+								<a href="https://lapl.overdrive.com/search?query=The%20Midnight%20Library"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find The Midnight Library at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 						</div>
 
@@ -715,7 +880,7 @@
 
 			</table>
 
-			<!-- PROJECT 1: Interactive reading mood selector -->
+			<!-- Interactive reading mood selector -->
 
 			<h2 class="section-heading">
 				♡ Find Your Reading Mood ♡
@@ -769,9 +934,14 @@
 
 					<div class="mood-panel cozy-panel">
 
-						<p style="font-size: 40px; margin: 0;">
-							☕
-						</p>
+						<img
+							src="images/the_secret_garden.jpg"
+							alt="The Secret Garden book cover"
+							width="140"
+							class="mood-cover"
+							style="display: block; width: 100%;
+								max-width: 140px; height: auto;
+								margin: 15px auto; border-radius: 8px;">
 
 						<p style="color: #446b49;">
 							Your recommended read
@@ -786,21 +956,37 @@
 							the magic in everyday moments.
 						</p>
 
-						<a href="https://www.gutenberg.org/ebooks/17396"
-						class="interactive-link"
-						style="color: #802b86; font-weight: bold;">
-							Discover The Secret Garden
-						</a>
+						<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/the-secret-garden-frances-hodgson-burnett/1100156315"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy The Secret Garden at Barnes and Noble">
+									Buy Book
+								</a>
+
+								<a href="https://lapl.overdrive.com/search?query=The%20Secret%20Garden"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find The Secret Garden at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 					</div>
 
 					<!-- Adventure recommendation -->
 
 					<div class="mood-panel adventure-panel">
-
-						<p style="font-size: 40px; margin: 0;">
-							🎪
-						</p>
+						<img
+							src="images/the_night_circus.jpg"
+							alt="The Night Circus book cover"
+							width="140"
+							class="mood-cover"
+							style="display: block; width: 100%;
+								max-width: 140px; height: auto;
+								margin: 15px auto; border-radius: 8px;">
 
 						<p style="color: #446b49;">
 							Your recommended read
@@ -815,21 +1001,37 @@
 							filled with wonder and imagination.
 						</p>
 
-						<a href="https://www.erinmorgenstern.com/"
-						class="interactive-link"
-						style="color: #802b86; font-weight: bold;">
-							Discover The Night Circus
-						</a>
+						<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/the-night-circus-erin-morgenstern/1100083576?ean=9780385534635"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy The Night Circus at Barnes and Noble">
+									Buy Book
+								</a>
+
+								<a href="https://lapl.overdrive.com/search?query=The%20Night%20Circus"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find The Night Circus at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 					</div>
 
 					<!-- Romance recommendation -->
 
 					<div class="mood-panel romance-panel">
-
-						<p style="font-size: 40px; margin: 0;">
-							💗
-						</p>
+						<img
+							src="images/pride_and_prejudice.jpg"
+							alt="Pride and Prejudice book cover"
+							width="140"
+							class="mood-cover"
+							style="display: block; width: 100%;
+								max-width: 140px; height: auto;
+								margin: 15px auto; border-radius: 8px;">
 
 						<p style="color: #446b49;">
 							Your recommended read
@@ -844,11 +1046,23 @@
 							wit, and unexpected connections.
 						</p>
 
-						<a href="https://www.gutenberg.org/ebooks/1342"
-						class="interactive-link"
-						style="color: #802b86; font-weight: bold;">
-							Discover Pride and Prejudice
-						</a>
+						<div class="book-actions">
+								<a href="https://www.barnesandnoble.com/w/pride-and-prejudice-jane-austen/1002057084"
+								class="buy-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Buy Pride and Prejudice at Barnes and Noble">
+									Buy Book
+								</a>
+
+								<a href="https://lapl.overdrive.com/search?query=Pride%20and%20Prejudice"
+								class="borrow-button"
+								target="_blank"
+								rel="noopener"
+								aria-label="Find Pride and Prejudice at Los Angeles Public Library">
+									Borrow Book
+								</a>
+							</div>
 
 					</div>
 
@@ -879,7 +1093,7 @@
 
 			</div>
 
-			<!-- Footer information: Always include an unsubscribe link! -->
+			<!-- Footer information: Always include an unsubscribe link!!!!!! -->
 
 			<div style="margin-top: 30px;
 						padding: 20px;
@@ -892,14 +1106,22 @@
 					Thank you for being part of our story!
 				</p>
 
+				<p style="font-size: 12px; line-height: 1.5;">
+					The Reading Nook is a fictional bookstore created
+					for educational purposes. Independent of Barnes &amp;
+					Noble and the Los Angeles Public Library.
+					Promotional offers are for demonstration only.
+					Book availability may vary.
+				</p>
+
 				<p style="color: #777777;
 						  font-size: 12px;">
 					&copy; 2026 The Reading Nook. All rights reserved.
 				</p>
 
 				<a href="#"
-				   style="color: #802b86;
-						  font-size: 12px;">
+				   style="color: #d8b6d8;
+						  font-size: 14px;">
 					Unsubscribe
 				</a>
 
