@@ -4,7 +4,7 @@ Leslie Cruz | The Reading Nook
 
 ## Live Website
 
-[View The Reading Nook](https://lesliecruz4.github.io/comp584_project1_email_campaign/)
+https://lesliecruz4.github.io/comp584_project1_email_campaign/
 
 ## Overview
 
